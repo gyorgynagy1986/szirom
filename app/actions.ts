@@ -11,6 +11,7 @@ export type InquiryValues = {
   guests: string;
   room: string;
   message: string;
+  consent: string;
 };
 
 export type InquiryState = {
@@ -40,8 +41,9 @@ export async function sendInquiry(_prev: InquiryState, data: FormData): Promise<
   const guests = text(data, "guests", 2);
   const room = text(data, "room", 60);
   const message = text(data, "message", 2000);
+  const consent = text(data, "consent", 2);
 
-  const values: InquiryValues = { name, email, phone, arrival, departure, guests, room, message };
+  const values: InquiryValues = { name, email, phone, arrival, departure, guests, room, message, consent };
   const fail = (text: string): InquiryState => ({ status: "error", message: text, values });
 
   const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -55,6 +57,10 @@ export async function sendInquiry(_prev: InquiryState, data: FormData): Promise<
   }
   if (!/^[1-8]$/.test(guests) || !roomNames.includes(room)) {
     return fail("Kérjük, válassza ki a vendégek számát és a szobát.");
+  }
+
+  if (consent !== "on") {
+    return fail("A küldéshez kérjük, fogadja el az adatkezelési tájékoztatót.");
   }
 
   const apiKey = process.env.RESEND_API_KEY;

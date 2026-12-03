@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { sendInquiry, type InquiryState } from "@/app/actions";
 import { rooms } from "@/lib/site";
@@ -94,6 +95,23 @@ export function ReservationForm() {
       <label className="block">
         <span className="sr-only">Megjegyzés</span>
         <textarea name="message" defaultValue={v?.message} rows={2} maxLength={2000} placeholder="Megjegyzés (nem kötelező)" className={field} />
+      </label>
+
+      <label className="flex items-start gap-3 px-2 pt-2 leading-snug">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          defaultChecked={v?.consent === "on"}
+          className="mt-1 h-4 w-4 shrink-0 accent-accent"
+        />
+        <span>
+          Elolvastam és elfogadom az{" "}
+          <Link href="/adatkezeles" target="_blank" className="text-accent underline underline-offset-4">
+            adatkezelési tájékoztatót
+          </Link>
+          , és hozzájárulok, hogy a megadott adataimat a megkeresésem megválaszolásához kezeljék.
+        </span>
       </label>
 
       {state.status === "error" && (

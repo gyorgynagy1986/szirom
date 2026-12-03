@@ -2,15 +2,28 @@
 // a tulajdonostól kapott adatokra kell cserélni őket.
 export const site = {
   name: "Szirom Apartman",
+  title: "Szirom Apartman - Szeged",
+  // A sitemap "utoljára módosítva" dátuma. Nagyobb tartalmi frissítéskor átírandó.
+  lastUpdated: "2026-12-03",
   url: "https://sziromapartman.hu",
   description:
-    "Szirom Apartman Szeged-Tápén: három klimatizált szoba, felszerelt konyha, Wi-Fi, zárt udvar és zárt parkoló, a belvárostól néhány percre.",
+    "Újonnan épült apartman Szeged csendes részén, Tápén: három klimatizált szoba, felszerelt konyha, ingyenes Wi-Fi, zárt udvar és zárt parkoló.",
+  street: "Szirom utca 23. B",
+  postalCode: "6753",
+  city: "Szeged",
   phone: "+36 70 416 33 41", // a kapun lévő tábla alapján, ellenőrizni
   addressLines: ["6753 Szeged (Tápé)", "Szirom utca 23. B"], // a tábla alapján, ellenőrizni
   ntak: "MA26127918", // a tábla és a tanúsítvány alapján, ellenőrizni
   checkIn: "egyeztetés szerint", // TODO: érkezés időpontja
   checkOut: "egyeztetés szerint", // TODO: távozás időpontja
   mapQuery: "6753 Szeged, Szirom utca 23/B",
+  // Adatkezelő (az adatkezelési tájékoztatóhoz)
+  operator: {
+    name: "Sötét Zsolt László",
+    address: "6753 Szeged, Szirom utca 23.",
+    email: "tlozs@icloud.com",
+  },
+  privacyEffective: "2026. december 3.",
 };
 
 export const nav = [

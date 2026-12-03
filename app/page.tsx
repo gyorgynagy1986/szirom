@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { GalleryMarquee } from "@/components/GalleryMarquee";
 import { Header } from "@/components/Header";
 import { Icon, IconBadge } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
+import { MapEmbed } from "@/components/MapEmbed";
 import { ReservationForm } from "@/components/ReservationForm";
 import { Reveal } from "@/components/Reveal";
 import { RoomPhotos } from "@/components/RoomPhotos";
@@ -338,6 +340,16 @@ export default function Home() {
             <Reveal>
               <h2 className={h2}>Néhány kattintás, és már várjuk is</h2>
               <SectionLabel>Foglalás</SectionLabel>
+              <p className="mt-8 max-w-[470px] text-lg leading-relaxed sm:pl-8">
+                Küldje el az űrlapot, vagy hívjon minket telefonon:
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  className="mt-2 flex items-center gap-3 font-serif text-[30px] leading-none text-accent hover:underline"
+                >
+                  <Icon name="phone" className="h-7 w-7" />
+                  {site.phone}
+                </a>
+              </p>
               <ReservationForm />
             </Reveal>
             <Reveal delay={150} className="relative">
@@ -415,14 +427,7 @@ export default function Home() {
             </h2>
             <SectionLabel center>{site.addressLines.join(", ")}</SectionLabel>
           </Reveal>
-          <iframe
-            title="A Szirom Apartman helye a térképen"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=15&hl=hu&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-            className="block h-[380px] w-full border-0 sm:h-[460px]"
-          />
+          <MapEmbed />
         </section>
       </main>
 
@@ -480,6 +485,10 @@ export default function Home() {
               © 2026 {site.name}. Minden jog fenntartva. NTAK regisztrációs szám: {site.ntak}
             </p>
             <p className="text-white/75">
+              <Link href="/adatkezeles" className="text-white underline-offset-4 hover:underline">
+                Adatkezelési tájékoztató
+              </Link>
+              <span className="mx-2">|</span>
               Készítette:{" "}
               <a
                 href="https://studiobromo.hu"
