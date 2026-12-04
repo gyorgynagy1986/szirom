@@ -4,8 +4,8 @@ export const site = {
   name: "Szirom Apartman",
   title: "Szirom Apartman - Szeged",
   // A sitemap "utoljára módosítva" dátuma. Nagyobb tartalmi frissítéskor átírandó.
-  lastUpdated: "2026-12-03",
-  url: "https://sziromapartman.hu",
+  lastUpdated: "2026-12-04",
+  url: "https://www.sziromapartman.hu",
   description:
     "Újonnan épült apartman Szeged csendes részén, Tápén: három klimatizált szoba, felszerelt konyha, ingyenes Wi-Fi, zárt udvar és zárt parkoló.",
   street: "Szirom utca 23. B",
