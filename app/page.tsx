@@ -446,9 +446,17 @@ export default function Home() {
               </a>
             ))}
           </nav>
+          {/* Az ügyfél teljes logója (a public/logo-big-footer.png szorosra vágott változata) */}
           <div className="mt-10 flex items-center gap-6">
             <span className="h-px flex-1 bg-white/80" />
-            <Logo className="h-14" />
+            <Image
+              src="/logo-footer.png"
+              alt="Szirom Apartman, Tisza, Szeged"
+              width={760}
+              height={593}
+              sizes="(min-width: 640px) 320px, 240px"
+              className="h-auto w-[240px] sm:w-[320px]"
+            />
             <span className="h-px flex-1 bg-white/80" />
           </div>
           <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/80">
