@@ -38,6 +38,7 @@ export const nav = [
 export const rooms = [
   {
     name: "Négyágyas szoba",
+    badge: "",
     image: "/images/szirom-27.jpg",
     alt: "Négyágyas szoba emeletes ágyakkal, íróasztallal és tévével",
     guests: "4 fő",
@@ -47,6 +48,7 @@ export const rooms = [
   },
   {
     name: "Franciaágyas szoba",
+    badge: "",
     image: "/images/szirom-16.jpg",
     alt: "Franciaágyas szoba king-size ággyal és olvasólámpákkal",
     guests: "2 fő",
@@ -56,6 +58,7 @@ export const rooms = [
   },
   {
     name: "Twin szoba",
+    badge: "Hamarosan elérhető", // üresre állítva eltűnik a címke
     image: "/images/szirom-06.jpg",
     alt: "Világos szoba természetes fa bútorokkal és íróasztallal",
     guests: "2 fő",

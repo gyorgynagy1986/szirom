@@ -43,13 +43,13 @@ export default function Home() {
           <div className={`${container} relative flex flex-1 items-center pb-14 pt-44`}>
             <div className="max-w-[680px]">
               <p
-                className="hero-in font-script text-[46px] leading-none text-white/90 sm:text-[60px]"
+                className="hero-in hidden font-script text-[60px] leading-none text-white/90 sm:block"
                 style={{ "--d": "0.15s" } as React.CSSProperties}
               >
                 Szeged-Tápé, a Tisza közelében
               </p>
               <h1
-                className="hero-in mt-3 font-serif text-[46px] leading-[1.06] sm:text-[78px]"
+                className="hero-in font-serif text-[40px] leading-[1.06] sm:mt-3 sm:text-[78px]"
                 style={{ "--d": "0.3s" } as React.CSSProperties}
               >
                 Nyugodt szállás Szeged csendes részén
@@ -111,7 +111,7 @@ export default function Home() {
           <div className={container}>
             <Reveal className="mx-auto max-w-[680px] text-center">
               <h2 className={h2}>A Szirom azoknak szól, akik pihenni és felfedezni is szeretnének</h2>
-              <p className="mt-3 font-script text-[58px] leading-none text-accent">Otthon, távol otthonról</p>
+              <p className="mt-8 font-script text-[58px] leading-none text-accent">Otthon, távol otthonról</p>
             </Reveal>
 
             <div className="mt-20 grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
@@ -198,6 +198,11 @@ export default function Home() {
                         sizes="(min-width: 768px) 380px, 100vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
+                      {room.badge && (
+                        <span className="absolute left-0 top-5 bg-accent px-5 py-2 text-[13px] font-medium uppercase tracking-[0.08em] text-white shadow-md">
+                          {room.badge}
+                        </span>
+                      )}
                     </div>
                     <h3 className="mt-5 font-serif text-[22px] text-ink">{room.name}</h3>
                     <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-ink/85">
